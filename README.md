@@ -17,7 +17,9 @@ Visit [http://127.0.0.1:4173](http://127.0.0.1:4173).
 ## Use the planner
 
 - Select a schedule date or choose a date in the calendar.
+- Use the seven-day picker above the timetable to switch between dates in the current week.
 - Use the Day, Week, Exams and LEAP tabs to switch views.
+- Date navigation and subject focus remain available in every view. Expand **More day notes** to read additional instructions; all notes are included when printing.
 - Use the left and right arrow keys to change the day when a control is not focused; press `T` to return to today.
 - Use **Print schedule** to print the daily view.
 - Mark a slip-test LEAP entry complete to keep a personal record on this browser and device.

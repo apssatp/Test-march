@@ -164,6 +164,7 @@ function render(){
   const focused=document.activeElement;
   const focusKey=focused?.dataset?.t?['data-t',focused.dataset.t]:focused?.dataset?.wt?['data-wt',focused.dataset.wt]:focused?.matches?.('button[data-sk]')?['data-sk',focused.dataset.sk]:null;
   const t=sel,k=iso(t),n=(t-START)/DAY+1,B=build(t);
+  const notesExpanded=!!document.querySelector('.extra-notes')?.open&&document.getElementById('dt').value===k;
   let cls=0;for(let x=START;x<=t;x+=DAY){const y=typeOf(x);if(y!=='holiday'&&y!=='self')cls++;}
   const pct=Math.round(n/TOTAL*100);
   document.getElementById('dt').value=k;
@@ -175,10 +176,10 @@ function render(){
 
   const doneCount=Object.keys(leapDone).filter(d=>leapDone[d]).length;
   document.getElementById('stats').innerHTML=
-    `<div class="st" style="--i:0"><b>${n}<small> / ${TOTAL}</small></b><span>Day of Phase II</span></div>`+
-    `<div class="st olive" style="--i:1"><b>${TOTAL-n}</b><span>Days to 14 March 2027</span></div>`+
-    `<div class="st" style="--i:2"><b>${cls}</b><span>School days to selected date</span></div>`+
-    `<div class="st ter" style="--i:3"><b>${doneCount}<small> / 74</small></b><span>Slip tests marked entered in LEAP</span></div>`;
+    `<div class="st" style="--i:0"><b>${n}<small> / ${TOTAL}</small></b><span>Plan day</span></div>`+
+    `<div class="st olive" style="--i:1"><b>${TOTAL-n}</b><span title="Calendar days to 14 March 2027">Days remaining</span></div>`+
+    `<div class="st" style="--i:2"><b>${cls}</b><span title="School days up to the selected date">School days</span></div>`+
+    `<div class="st ter" style="--i:3"><b>${doneCount}<small> / 74</small></b><span title="Slip tests marked entered in LEAP on this device">LEAP entries</span></div>`;
   document.getElementById('pb').style.width=(n/TOTAL*100)+'%';
   document.getElementById('pct').textContent=pct+'% of calendar';
   document.getElementById('phaseProgress').setAttribute('aria-valuenow',pct);
@@ -188,7 +189,10 @@ function render(){
   const tk=iso(todayUtc),isToday=tk===k;
   renderLiveBanner(todayUtc,mins);
 
-  document.getElementById('dh').textContent=fmt(t);
+  document.getElementById('dh').textContent=new Date(t).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
+  document.getElementById('dayContext').textContent=new Date(t).toLocaleDateString('en-GB',{weekday:'long',timeZone:'UTC'})+' timetable';
+  const learningRows=B.rows.filter(r=>!r.lunch);
+  document.getElementById('sessionCount').textContent=learningRows.length?learningRows.length+' scheduled '+(learningRows.length===1?'session':'sessions'):'No scheduled sessions';
   const b=document.getElementById('db');b.textContent=TYPES[B.ty][0];b.className='badge '+TYPES[B.ty][1];
 
   const leapWrap=document.getElementById('leapWrap'),leapChk=document.getElementById('leapChk'),leapLbl=document.getElementById('leapLbl');
@@ -202,7 +206,8 @@ function render(){
     leapWrap.classList.add('hidden');
   }
 
-  document.getElementById('notes').innerHTML=B.notes.map(x=>`<div class="note">${x}</div>`).join('');
+  document.getElementById('notes').innerHTML=B.notes.length?
+    '<div class="note"><p>'+B.notes[0]+'</p>'+(B.notes.length>1?'<details class="extra-notes"'+(notesExpanded?' open':'')+'><summary>More day notes ('+(B.notes.length-1)+')</summary><ul>'+B.notes.slice(1).map(x=>'<li>'+x+'</li>').join('')+'</ul></details>':'')+'</div>':'';
   const re=subj?SUBJ_RE[subj]:null;
   document.getElementById('slots').innerHTML=B.rows.map((r,idx)=>{
     const nw=isToday&&mins>=r.a&&mins<r.b;
@@ -210,9 +215,9 @@ function render(){
     const dim=re&&!r.lunch&&!hit;
     const sc=r.lunch?'':subjCls(r.v);
     return `<div class="slot${r.lunch?' lunch':''}${nw?' now':''}${hit?' match':''}${dim?' dim':''}" data-sid="${r.id||''}" data-sc="${sc}" style="--i:${idx}">
-      <div>
-        <div class="n">${r.n}${nw?'<span class="now-tag">NOW</span>':''}</div>
+      <div class="session-time">
         <div class="t">${r.t}</div>
+        <div class="n">${r.n}${nw?'<span class="now-tag">NOW</span>':''}</div>
       </div>
       <div>
         <div class="s${r.exam?' ex':''}${sc?' subj-pill '+sc:''}">${r.v||'—'}</div>
@@ -272,7 +277,7 @@ function drawWeekInto(gridId,titleId){
       const slip=B.rows.find(r=>r.id==='slip');
       const special=B.rows.find(r=>r.id==='sun');
       const description=slip?slip.v+' · Slip test':special?special.v+' · Special class':HOL[iso(x)]||TYPES[ty][0];
-      html+=`<button type="button" class="agenda-row${x===sel?' agenda-selected':''}${subj&&!hit?' wdim':''}" data-wt="${x}" aria-pressed="${x===sel}"><span class="agenda-date">${fmtShort(x)}</span><span class="agenda-subject">${description}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>`;
+      html+=`<button type="button" class="agenda-row${x===sel?' agenda-selected':''}${subj&&!hit?' wdim':''}" data-wt="${x}" aria-pressed="${x===sel}" aria-label="${fmt(x)} · ${description}" title="${description}"><span class="agenda-weekday">${new Date(x).toLocaleDateString('en-GB',{weekday:'short',timeZone:'UTC'})}</span><span class="agenda-date">${new Date(x).getUTCDate()}</span><span class="agenda-marker ${TYPES[ty][1]}" aria-hidden="true"></span></button>`;
       continue;
     }
     const items=B.rows.filter(r=>!r.lunch).map(r=>{
@@ -414,7 +419,7 @@ function setToday(){go(currentSchoolTime().todayUtc);}
 document.getElementById('today').onclick=setToday;
 
 document.addEventListener('keydown',e=>{
-  if(e.defaultPrevented||e.ctrlKey||e.metaKey||e.altKey||['INPUT','SELECT','TEXTAREA','BUTTON','SUMMARY','A'].includes(document.activeElement?.tagName)||document.activeElement?.matches('[role=button]'))return;
+  if(e.defaultPrevented||e.ctrlKey||e.metaKey||e.altKey||['INPUT','SELECT','TEXTAREA','BUTTON','SUMMARY','A'].includes(document.activeElement?.tagName)||document.activeElement?.matches('[role=button]')||document.activeElement?.closest('.tbl-wrap'))return;
   if(e.key==='ArrowLeft'){e.preventDefault();go(sel-DAY);}
   else if(e.key==='ArrowRight'){e.preventDefault();go(sel+DAY);}
   else if(e.key==='t'||e.key==='T'){setToday();}
@@ -428,6 +433,15 @@ function drawUpcoming(){
   document.getElementById('upcomingList').innerHTML=dates.length?dates.map(m=>`<button type="button" class="upcoming-row" data-upcoming="${m.t}"><span class="upcoming-date"><b>${new Date(m.t).getUTCDate()}</b><small>${month(m.t)}</small></span><span class="upcoming-detail"><strong>${m.title}</strong><span>${m.sub}</span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>`).join(''):'<p class="upcoming-intro">No more assessments in the Phase II plan.</p>';
 }
 document.getElementById('printDay').onclick=()=>window.print();
+let printNotes=[];
+window.addEventListener('beforeprint',()=>{
+  printNotes=[...document.querySelectorAll('.extra-notes')].map(note=>({note,open:note.open}));
+  printNotes.forEach(({note})=>{note.open=true;});
+});
+window.addEventListener('afterprint',()=>{
+  printNotes.forEach(({note,open})=>{note.open=open;});
+  printNotes=[];
+});
 document.getElementById('clearFocus').onclick=()=>{subj='';render();document.getElementById('tab-'+activeTab).focus();};
 document.getElementById('allExams').onclick=()=>{msFilter='exams';switchTab('exams');document.getElementById('tab-exams').focus();};
 document.getElementById('openGuide').onclick=()=>{switchTab('guide');document.getElementById('tab-guide').focus();};
