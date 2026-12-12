@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en" data-type="software" data-radius="soft">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Mission March | SSC 2027 school planner · Ananthapuramu</title>
+  <meta name="description" content="The Phase II day planner for Ananthapuramu school staff: session schedules, exam dates, subject totals and local LEAP entry tracking, 1 December 2026 to 14 March 2027.">
+  <meta name="page-type" content="software">
+  <meta name="site-kind" content="software">
+  <meta name="theme-color" content="#f7f7f2">
+  <meta property="og:title" content="Mission March · SSC 2027 school planner">
+  <meta property="og:description" content="Daily sessions, exams and LEAP entry tracking for Phase II in Ananthapuramu.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="share.jpg">
+  <meta property="og:image:width" content="1440">
+  <meta property="og:image:height" content="900">
+  <meta property="og:image:alt" content="Mission March SSC 2027 timetable and Phase II calendar">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/department-logo.png">
+  <link rel="stylesheet" href="styles.css">
+  <!-- Canonical URL awaits the site's production domain. -->
+  <script src="planner.js" defer></script>
+</head>
+<body>
+<!-- Existing school application: paper/forest identity, serif masthead, real timetable; see .taste-skill/plan.md. -->
+<a class="skip-link" href="#planner">Skip to planner</a>
+<div class="wrap">
+  <div class="utility-line"><span>Government of Andhra Pradesh</span><span>Ananthapuramu District</span></div>
+  <header class="leap-header" data-enter>
+    <div class="leap-brand">
+      <div class="leap-logo"><img src="assets/department-logo.png" srcset="assets/department-logo-small.png 86w, assets/department-logo.png 128w" sizes="(max-width: 600px) 43px, (max-width: 820px) 52px, 64px" alt="LEAP — Learning Excellence in Andhra Pradesh" width="64" height="72"></div>
+      <div class="leap-title-wrap">
+        <div class="leap-line1">Department of School Education</div>
+        <h1>Mission March SSC 2027</h1>
+        <p class="leap-sub"><span>SSC examination preparation</span><span>Phase II implementation planner</span></p>
+      </div>
+    </div>
+    <div class="phase-meta"><span class="phase-label">Phase II · School schedule</span><strong>01 Dec 2026 — 14 Mar 2027</strong></div>
+  </header>
+  <div class="tabs" role="tablist" aria-label="Planner views">
+    <button class="tab active" id="tab-day" data-tab="day" role="tab" aria-controls="view-day" aria-selected="true" tabindex="0" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 14h3M8 17h6"/></svg><span>Day<span class="desktop-label"> &amp; calendar</span></span></button>
+<button class="tab" id="tab-week" data-tab="week" role="tab" aria-controls="view-week" aria-selected="false" tabindex="-1" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M9 10v11M15 10v11"/></svg><span>Week<span class="desktop-label"> at a glance</span></span></button>
+<button class="tab" id="tab-exams" data-tab="exams" role="tab" aria-controls="view-exams" aria-selected="false" tabindex="-1" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H5v17h14V4h-3M9 2h6v5H9zM8 12h8M8 16h5"/></svg><span>Exams<span class="desktop-label"> &amp; subjects</span></span></button>
+<button class="tab" id="tab-guide" data-tab="guide" role="tab" aria-controls="view-guide" aria-selected="false" tabindex="-1" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5c-3-2-6-2-10-1v16c4-1 7-1 10 1m0-16c3-2 6-2 10-1v16c-4-1-7-1-10 1V5z"/></svg><span>LEAP<span class="desktop-label"> &amp; plan guide</span></span></button>
+    <span class="nav-note">Academic year 2026–27</span>
+  </div>
+  <main id="planner" tabindex="-1">
+    <div class="summary" aria-label="Selected date progress">
+      <div class="stats" id="stats"></div>
+      <div class="prog-wrap"><div class="bar" role="progressbar" aria-label="Phase II calendar progress" aria-valuemin="0" aria-valuemax="100" id="phaseProgress"><i id="pb"></i></div><div class="prog-pct" id="pct"></div></div>
+    </div>
+    <div id="liveBanner" class="live-banner hidden" role="status"></div>
+    <div id="focusStatus" class="focus-status hidden" role="status"><span id="focusLabel"></span><button type="button" id="clearFocus">Clear subject focus</button></div>
+    <section id="view-day" role="tabpanel" aria-labelledby="tab-day">
+      <div class="workspace">
+        <div class="schedule-column">
+          <div class="toolbar">
+            <div class="date-field"><label class="field-label" for="dt">Schedule date</label><div class="ctl">
+              <button id="prev" class="icon-button" type="button" aria-label="Previous day"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button>
+              <input type="date" id="dt" min="2026-12-01" max="2027-03-14">
+              <button id="next" class="icon-button" type="button" aria-label="Next day"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg></button>
+              <button id="today" class="p" type="button">View today</button>
+            </div></div>
+            <div class="filter-grp"><label class="field-label" for="subjFilter">Subject focus</label>
+              <select id="subjFilter">
+                <option value="">All subjects</option><option value="Telugu">Telugu (incl. 04S)</option>
+                <option value="Hindi">Hindi</option><option value="English">English</option><option value="Mathematics">Mathematics</option>
+                <option value="Physics">Physical Science</option><option value="Biology">Biological Science</option><option value="Social">Social Studies</option><option value="OSSC">04S / OSSC</option>
+              </select>
+            </div>
+          </div>
+          <div class="day">
+            <div class="day-left"><div class="section-label">Daily timetable</div><h2 id="dh" aria-live="polite"></h2><span class="badge" id="db"></span></div>
+            <button id="printDay" class="print-button" type="button" aria-label="Print current view"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3h10v5M7 16H4V9h16v7h-3M7 13h10v8H7zM17 11h.01"/></svg><span>Print schedule</span></button>
+          </div>
+          <div id="notes"></div>
+          <div class="table-heading" id="tableHeading" aria-hidden="true"><span>Session &amp; time</span><span>Subject &amp; focus</span></div>
+          <div id="slots" aria-label="Scheduled sessions"></div>
+          <label class="leap-check hidden" id="leapWrap">
+            <input type="checkbox" id="leapChk"><span><span id="leapLbl">Mark LEAP entry complete</span><small class="tracking-note">Personal tracking on this device · enter marks in the LEAP app</small></span>
+          </label>
+          <div class="keyboard-hint"><kbd>←</kbd> <kbd>→</kbd> Change day <span aria-hidden="true">&nbsp;·&nbsp;</span> <kbd>T</kbd> Go to today</div>
+          <div class="sec-head"><div><h2 id="dayWeekTitle">This week</h2><p>Select a day to open its full timetable.</p></div><button type="button" class="text-button" id="openWeek">View week <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button></div>
+          <div class="week-agenda" id="dayWeekGrid"></div>
+        </div>
+        <aside class="sidebar" aria-label="Calendar and assessment dates">
+          <div class="calendar-panel">
+            <div class="panel-top"><h2>Phase II calendar</h2><span>2026–27</span></div>
+            <div class="month-nav" aria-label="Calendar month">
+              <button type="button" class="month-tab" data-month="0">Dec</button><button type="button" class="month-tab" data-month="1">Jan</button><button type="button" class="month-tab" data-month="2">Feb</button><button type="button" class="month-tab" data-month="3">Mar</button>
+            </div>
+            <div id="cal" class="cal"></div>
+            <div class="selected-day"><i aria-hidden="true"></i><span id="calendarSelection"></span></div>
+            <details class="calendar-key"><summary>Calendar key &amp; filters</summary><div class="leg" id="leg"></div></details>
+          </div>
+          <div class="upcoming"><h2>Upcoming assessments</h2><p class="upcoming-intro">From the selected schedule date</p><div id="upcomingList"></div><button class="text-button" type="button" id="allExams">View all exam dates <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button></div>
+          <div class="reminder"><div class="reminder-top"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>The 24-hour LEAP rule</div><p>Evaluate each 20-mark slip test and enter marks in LEAP within 24 hours. Use the checkbox to track your entry.</p><button class="text-button" type="button" id="openGuide">Read the plan guide <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button></div>
+        </aside>
+      </div>
+      <div class="cycle" aria-label="Daily learning cycle">
+        <div class="cyc-step"><b>01 &nbsp; Teach</b>Sessions 1–3 revision</div><div class="cyc-step"><b>02 &nbsp; Practise</b>Session 4, same subject</div>
+        <div class="cyc-step"><b>03 &nbsp; Slip test</b>4–5 PM · 20 marks</div><div class="cyc-step"><b>04 &nbsp; Evaluate</b>LEAP entry within 24 hours</div>
+        <div class="cyc-step"><b>05 &nbsp; Analyse</b>Student-wise mistakes</div><div class="cyc-step"><b>06 &nbsp; Remedial</b>8–9 AM · Blooming Stars first</div>
+      </div>
+    </section>
+    <section id="view-week" class="hidden" role="tabpanel" aria-labelledby="tab-week">
+      <div class="sec-head" style="margin-top:0"><div><h2 id="weekTitle">Week overview</h2><p>Select a day to open its full timetable.</p></div><div class="ctl"><button id="prevWeek" type="button">‹ Previous week</button><button id="nextWeek" type="button">Next week ›</button></div></div>
+      <div class="week-grid" id="weekGrid"></div>
+    </section>
+    <section id="view-exams" class="hidden" role="tabpanel" aria-labelledby="tab-exams"><div class="view-heading"><h2>Exams &amp; subject totals</h2><p>Phase II dates and class counts from the BSE, A.P. implementation plan.</p></div>
+    <div class="card-box">
+      <h3>Subject classes &amp; slip tests</h3>
+      <div class="tbl-wrap">
+        <table class="stat-tbl" id="subjTbl"></table>
+      </div>
+      <p class="table-note">
+        Total Classes = Remedial Sessions (73) + Sessions 1–4 on working days (252) + Sunday / 3-hour classes (20) = <b>345 classes</b> · <b>74 Slip Tests</b> · <b>24 Self Study blocks</b>. Click any subject row to highlight its schedule across the planner. (Excludes FA-3, Pre-Final &amp; Grand Tests; Sunday/3-hr includes non-OSSC study classes on 17.02, 18.02, 08.03 &amp; 09.03.2027.)
+      </p>
+    </div>
+
+    <div class="sec-head" style="margin-top:8px">
+      <h2>Exams, Self Study, Holidays &amp; Special Classes</h2>
+    </div>
+    <div class="chips" id="msChips"></div>
+    <div class="milestones" id="msList"></div>
+  </section>
+    <section id="view-guide" class="hidden" role="tabpanel" aria-labelledby="tab-guide"><div class="view-heading"><h2>LEAP &amp; implementation guide</h2><p>Daily responsibilities, student support and review points for school staff.</p></div><div class="guide-grid">
+      <div class="g-card">
+        <h3><span class="num-badge">1</span>Student Categories &amp; Question Bank</h3>
+        <ul>
+          <li><b>Blooming Stars (D-1 to D-5):</b> Highest priority. Failed subjects (D-1 to D-4) &amp; below 45% (D-5). Small groups, individual attention, <b>Rising Stars material (Level-1)</b> first.</li>
+          <li><b>Rising Stars (B, C):</b> Complete all <b>Level-1</b> questions first; then B grade (and C grade as per ability) practise <b>Level-2</b>.</li>
+          <li><b>Shining Stars (A):</b> Focused guidance for top grades using <b>Level-2</b> questions and the <b>5 model papers</b>.</li>
+          <li><b>Re-categorisation:</b> Updated after SA-1 and every Formative Assessment (FA).</li>
+        </ul>
+      </div>
+
+      <div class="g-card ter">
+        <h3><span class="num-badge ter">2</span>Slip Tests &amp; LEAP App (24-Hour Rule)</h3>
+        <ul>
+          <li>Daily <b>20-mark Slip Test</b> from <b>4:00 to 5:00 PM</b> in the same subject as Session-4 (3 model slip tests at the end of each subject book).</li>
+          <li>Evaluate all scripts and enter marks in the <b>LEAP Mission March 2027 Mark Entry</b> module within <b>24 hours</b>; keep scripts &amp; marks registers ready for verification.</li>
+          <li><b>Headmasters</b> verify daily conduct, evaluation, registers, and 24-hour LEAP entry.</li>
+          <li>Mistakes are analysed in the next Remedial Session of that subject.</li>
+        </ul>
+      </div>
+
+      <div class="g-card olive">
+        <h3><span class="num-badge">3</span>Study Material Provided by BSE, A.P.</h3>
+        <ul>
+          <li>Download subject-wise study material in the <b>LEAP App</b> (kept with every Class X subject teacher).</li>
+          <li><b>6 Resources per Subject:</b> (1) Day-wise Schedule, (2) Level-1 &amp; Level-2 Question Bank, (3) Separate Rising Stars &amp; Shining Stars material, (4) 3 Model Papers, (5) 3 Model Slip Tests (20 marks), (6) <b>2 Model Papers Online</b> at <b>bse.ap.gov.in</b>.</li>
+        </ul>
+      </div>
+
+      <div class="g-card amber">
+        <h3><span class="num-badge ter">4</span>Blooming Stars &amp; LEAP Mentorship</h3>
+        <ul>
+          <li>Every Blooming Star is allotted a mentor via the <b>LEAP Mentorship module</b> (for D-1 to D-4: a teacher of a failed subject).</li>
+          <li>Ensure full attendance in Remedial, Session-4, and Assessment; follow up absences with parents <b>the same day</b>.</li>
+          <li>Track slip test marks weekly; if no improvement, provide extra practice, inform parents, and report to HM in weekly review.</li>
+          <li>Ensure student safety for early 8:00 AM Remedial &amp; Sunday/2nd Sat classes, with <b>special care for girl students</b>.</li>
+        </ul>
+      </div>
+
+      <div class="g-card">
+        <h3><span class="num-badge">5</span>School &amp; Field Roles</h3>
+        <ul>
+          <li><b>Headmasters:</b> Full implementation without disturbing other classes; PTM, counselling, weekly review (Blooming Stars first), 24h LEAP verification.</li>
+          <li><b>Subject Teachers:</b> Follow date-wise schedule without deviation; separate plans per category; 24h LEAP entry.</li>
+          <li><b>Field Visits &amp; LEAP Reports:</b> MEOs visit <b>3 schools/week</b> (School Visit Report in LEAP); Dy.EOs visit <b>2/week</b> (adopt 10 schools); DEOs visit <b>2/week</b> (adopt 5+ schools); DNO Proforma to DSE every Friday; RJDSE fortnightly review.</li>
+        </ul>
+      </div>
+
+      <div class="g-card ter">
+        <h3><span class="num-badge ter">6</span>8 Targets &amp; Review Points for Phase II</h3>
+        <ul>
+          <li><b>1. 100% results</b> in SSC Public Exams, March 2027.</li>
+          <li><b>2. Blooming Stars pass</b> in all subjects.</li>
+          <li><b>3. Fewer Blooming Stars</b> after SA-1 and each FA re-categorisation.</li>
+          <li><b>4. Schedule followed</b> without deviation.</li>
+          <li><b>5. LEAP in 24 hours</b> for every student's slip test marks.</li>
+          <li><b>6. Field visits:</b> MEOs 3, Dy.EOs 2, DEOs 2 schools/week.</li>
+          <li><b>7. Weekly reviews</b> at school, mandal, division &amp; district levels.</li>
+          <li><b>8. DNO reports</b> every Friday to DSE; RJDSE fortnightly review.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+    <noscript><p class="note">Enable JavaScript to use the date planner, calendar and LEAP tracking.</p></noscript>
+  </main>
+  <footer class="official-footer">
+    <div class="footer-source"><div class="footer-brand">Mission March</div><p>SSC 2027 · Phase II · Ananthapuramu District</p><p>Source: Mission March Phase II Implementation Plan (Nov 2026) &amp; BSE, A.P. day-wise schedule. Verify with the official LEAP app.</p></div>
+    <div class="footer-credit"><p>Developed by <strong>J Narayanaswamy</strong></p><p>APO APSS · Ananthapuramu</p><p><a href="mailto:aposwamy@gmail.com">Contact the developer</a></p></div>
+  </footer>
+</div>
+</body>
+</html>

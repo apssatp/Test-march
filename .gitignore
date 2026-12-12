@@ -1,0 +1,13 @@
+# Local design evidence, browser profiles and temporary review files
+/.taste-skill/
+/DESIGN-REVIEW.md
+
+# Local dependencies and operating-system files
+node_modules/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+Thumbs.db
+Desktop.ini
